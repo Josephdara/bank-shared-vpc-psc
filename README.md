@@ -1,6 +1,6 @@
 # Shared VPC + PSC on Google Cloud
 
-> **Simple project**  to demonstrate cloud networking design skills on Google Cloud. Nothing here is a production system; it is a worked reference architecture with the reasoning behind each decision.
+> A four-project, banking-style reference architecture on Google Cloud: Shared VPC for central network control and Private Service Connect for publishing one API to an outside partner. Built with Terraform and tested with a 12-case suite, all of which passed.
 
 **Full write-up:** [Enterprise GCP Networking in Practice](https://josephdara.hashnode.dev/networking-psc), the design reasoning behind this build.
 
@@ -103,7 +103,7 @@ Expect the "Connection successful" page, proof the partner reached the published
 over Private Service Connect. (The first IAP SSH may take a minute while keys propagate.)
 
 For positive, negative, and isolation checks that run through the partner VM,
-see [SSH test cases](test-cases.md).
+see [SSH test cases](test-cases.md). All 12 test cases passed.
 
 ### 5. Tear down
 
@@ -129,7 +129,7 @@ cannot be reused until then, so bump `PROJECT_SUFFIX` in `.env` before a fresh
 - [terraform-architecture.svg](terraform-architecture.svg) / [terraform-architecture.png](terraform-architecture.png): the architecture diagram (SVG source; PNG rendered from it).
 - [arch.md](arch.md): detailed security controls, the staged Terraform build order, and verification tests.
 - [IAM.md](IAM.md): least-privilege deployment roles, scopes, and bootstrap-only access.
-- [test-cases.md](test-cases.md): executable control-plane and SSH tests for PSC reachability, partner isolation, and Shared VPC connectivity.
+- [test-cases.md](test-cases.md): 12 executable control-plane and SSH tests for PSC reachability, partner isolation, and Shared VPC connectivity. All 12 passed. Its coverage boundary section lists the one check the suite does not yet cover.
 
 
 
